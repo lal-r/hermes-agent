@@ -3,6 +3,7 @@
 /venv.old/
 /venv.stale.runtime-*/
 /bin/
+/build/
 /.hermes-runtime/
 /_pycache/
 *.pyc*

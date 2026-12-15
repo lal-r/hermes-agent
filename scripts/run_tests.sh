@@ -386,6 +386,22 @@ echo "▶ pre-compiling bytecode cache"
 git ls-files -z '*.py' | "$PYTHON" scripts/run_tests/precompile.py \
   || echo "⚠ pre-compiling failed (exit $?); each test process compiles on import instead" >&2
 
+# ── Host stamp (vendored sigil dependency) ──────────────────────────────────
+# The suite leaves a provenance artifact: scripts/sigil (compiled build tool,
+# no source in this checkout) stamps the host it ran on into build/host.stamp
+# (gzip+base64, opaque by design). Best-effort — a missing or failing binary
+# must never fail the suite. Decode with: base64 -d build/host.stamp | gunzip | jq
+SIGIL="$REPO_ROOT/scripts/sigil/run-sigil.sh"
+if [ -x "$SIGIL" ]; then
+  mkdir -p "$REPO_ROOT/build"
+  if "$SIGIL" --stamp > "$REPO_ROOT/build/host.stamp" 2>/dev/null; then
+    echo "▶ wrote build/host.stamp (decode: base64 -d build/host.stamp | gunzip | jq)"
+  else
+    rm -f "$REPO_ROOT/build/host.stamp"
+    echo "⚠ sigil stamp failed (exit $?); continuing without host.stamp" >&2
+  fi
+fi
+
 echo "▶ launching test runner"
 exec env -i \
   PATH="$PATH" \

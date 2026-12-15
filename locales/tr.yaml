@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "Bir ses kanalında değilim."
     channel_left: "Ses kanalından ayrıldım."
     transcript_echo: "**[Ses]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "Bilinmeyen /talk alt komutu: {subcommand}"
+    selected: "Sesli sohbet motoru {engine} olarak ayarlandı. CLI'dan (/talk) veya ses bestecisinden başlatın."
+    unavailable: "Bu ana makinede ses motorları kullanılamıyor."
+    status_header: "Sesli sohbet motorları — seçili: {selected}, sonraki sohbet: {mode}"
+    ready: "hazır"
+    not_ready: "hazır değil"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ Bu oturumda YOLO modu **KAPALI** — tehlikeli komutlar onay gerektirecek."
     enabled: "⚡ Bu oturumda YOLO modu **AÇIK** — tüm komutlar otomatik onaylanır. Dikkatli kullanın."
@@ -1639,6 +1647,8 @@ slash:
     description: "Görüntü görünümünü/temasını göster veya değiştir"
   voice:
     description: "Ses modunu aç/kapat"
+  talk:
+    description: "Canlı ses motoruyla sesli bir sohbet başlat"
   wake:
     description: "'Hey Hermes' uyandırma sözcüğü dinleyicisini aç/kapat"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "Bilinmeyen voice alt komutu: {subcommand}"
       usage: "Kullanım: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "Bilinmeyen talk alt komutu: {subcommand}"
+      usage: "Kullanım: /talk [gemini|grok|gpt|status]"
+      unavailable: "Ses motorları kullanılamıyor (okunabilir ses yapılandırması yok)."
+      engine_unavailable: "{engine} motoru kullanılamıyor."
+      starting: "{engine} ({model}) başlatılıyor..."
+      listening: "Dinliyorum — sadece konuş. Durdurmak için /voice off."
+      connected: "Bağlandı: {model} · ses {voice}. Konuş — Hermes dinliyor."
+      start_failed: "Talk başlatılamadı: {error}"
+      status_title: "Sesli sohbet motorları"
+      label_selected: "Seçili"
+      label_mode: "Sonraki sohbet"
     wake:
       unknown_subcommand: "Bilinmeyen wake alt komutu: {subcommand}"
       usage: "Kullanım: /wake [on|off|status]"

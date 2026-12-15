@@ -635,6 +635,14 @@ gateway:
     channel_not_joined: "Not in a voice channel."
     channel_left: "Left voice channel."
     transcript_echo: "**[Voice]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "Unknown /talk subcommand: {subcommand}"
+    selected: "Voice conversation engine set to {engine}. Start it from the CLI (/talk) or the voice composer."
+    unavailable: "Voice engines unavailable on this host."
+    status_header: "Voice conversation engines — selected: {selected}, next conversation: {mode}"
+    ready: "ready"
+    not_ready: "not ready"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ YOLO mode **OFF** for this session — dangerous commands will require approval."
     enabled: "⚡ YOLO mode **ON** for this session — all commands auto-approved. Use with caution."
@@ -1706,6 +1714,8 @@ slash:
     description: "Show or change the display skin/theme"
   voice:
     description: "Toggle voice mode"
+  talk:
+    description: "Start a voice conversation with the live voice engine"
   wake:
     description: "Toggle the 'Hey Hermes' wake word listener"
   busy:
@@ -3279,6 +3289,18 @@ cli:
     voice:
       unknown_subcommand: "Unknown voice subcommand: {subcommand}"
       usage: "Usage: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "Unknown talk subcommand: {subcommand}"
+      usage: "Usage: /talk [gemini|grok|gpt|status]"
+      unavailable: "Voice engines unavailable (no live voice config readable)."
+      engine_unavailable: "{engine} engine unavailable."
+      starting: "Starting {engine} ({model})..."
+      listening: "Listening — just talk. /voice off to stop."
+      connected: "Connected: {model} · voice {voice}. Speak — Hermes listens."
+      start_failed: "Talk failed to start: {error}"
+      status_title: "Voice conversation engines"
+      label_selected: "Selected"
+      label_mode: "Next conversation"
     wake:
       unknown_subcommand: "Unknown wake subcommand: {subcommand}"
       usage: "Usage: /wake [on|off|status]"

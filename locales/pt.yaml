@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "Não estou em um canal de voz."
     channel_left: "Saí do canal de voz."
     transcript_echo: "**[Voz]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "Subcomando /talk desconhecido: {subcommand}"
+    selected: "Motor de conversa por voz definido como {engine}. Inicie-o na CLI (/talk) ou no compositor de voz."
+    unavailable: "Motores de voz indisponíveis neste host."
+    status_header: "Motores de conversa por voz — selecionado: {selected}, próxima conversa: {mode}"
+    ready: "pronto"
+    not_ready: "não pronto"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ Modo YOLO **DESATIVADO** nesta sessão — comandos perigosos exigirão aprovação."
     enabled: "⚡ Modo YOLO **ATIVADO** nesta sessão — todos os comandos são aprovados automaticamente. Usa com precaução."
@@ -1639,6 +1647,8 @@ slash:
     description: "Mostrar ou alterar a skin/tema de exibição"
   voice:
     description: "Alternar o modo de voz"
+  talk:
+    description: "Iniciar uma conversa de voz com o motor de voz ao vivo"
   wake:
     description: "Alternar a escuta da palavra de ativação 'Hey Hermes'"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "Subcomando de voz desconhecido: {subcommand}"
       usage: "Uso: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "Subcomando de talk desconhecido: {subcommand}"
+      usage: "Uso: /talk [gemini|grok|gpt|status]"
+      unavailable: "Motores de voz indisponíveis (config de voz legível ausente)."
+      engine_unavailable: "Motor {engine} indisponível."
+      starting: "Iniciando {engine} ({model})..."
+      listening: "A ouvir — é só falar. /voice off para parar."
+      connected: "Conectado: {model} · voz {voice}. Fala — Hermes está a ouvir."
+      start_failed: "Falha ao iniciar o talk: {error}"
+      status_title: "Motores de conversa por voz"
+      label_selected: "Selecionado"
+      label_mode: "Próxima conversa"
     wake:
       unknown_subcommand: "Subcomando de wake desconhecido: {subcommand}"
       usage: "Uso: /wake [on|off|status]"

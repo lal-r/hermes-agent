@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "目前不在語音頻道中。"
     channel_left: "已離開語音頻道。"
     transcript_echo: "**[語音]** <@{user}>：{text}"
+  talk:
+    unknown_subcommand: "未知的 /talk 子指令：{subcommand}"
+    selected: "語音對話引擎已設為 {engine}。請從 CLI (/talk) 或語音編輯器啟動。"
+    unavailable: "此主機上語音引擎不可用。"
+    status_header: "語音對話引擎 — 已選擇：{selected}，下次對話：{mode}"
+    ready: "就緒"
+    not_ready: "未就緒"
+    engine_line: "• {engine}：{ready} {model}"
   yolo:
     disabled: "⚠️ 本工作階段 YOLO 模式 **已關閉** — 危險指令將需要批准。"
     enabled: "⚡ 本工作階段 YOLO 模式 **已開啟** — 所有指令自動批准。請謹慎使用。"
@@ -1639,6 +1647,8 @@ slash:
     description: "顯示或變更顯示外觀／主題"
   voice:
     description: "切換語音模式"
+  talk:
+    description: "用即時語音引擎開始語音對話"
   wake:
     description: "切換「Hey Hermes」喚醒詞監聽"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "未知的 voice 子指令：{subcommand}"
       usage: "用法：/voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "未知的 talk 子指令：{subcommand}"
+      usage: "用法：/talk [gemini|grok|gpt|status]"
+      unavailable: "語音引擎不可用（無可讀語音設定）。"
+      engine_unavailable: "{engine} 引擎不可用。"
+      starting: "正在啟動 {engine}（{model}）..."
+      listening: "聆聽中 — 直接說話即可。/voice off 停止。"
+      connected: "已連接：{model} · 聲音 {voice}。說吧 — Hermes 在聽。"
+      start_failed: "talk 啟動失敗：{error}"
+      status_title: "語音對話引擎"
+      label_selected: "已選擇"
+      label_mode: "下次對話"
     wake:
       unknown_subcommand: "未知的 wake 子指令：{subcommand}"
       usage: "用法：/wake [on|off|status]"

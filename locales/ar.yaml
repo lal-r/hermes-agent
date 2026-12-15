@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "لست في قناة صوتية."
     channel_left: "خرجت من القناة الصوتية."
     transcript_echo: "**[صوت]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "أمر فرعي غير معروف لـ /talk: {subcommand}"
+    selected: "تم تعيين محرك المحادثة الصوتية إلى {engine}. شغّله من CLI (/talk) أو من محرر الصوت."
+    unavailable: "محركات الصوت غير متاحة على هذا المضيف."
+    status_header: "محركات المحادثة الصوتية — محدد: {selected}، المحادثة القادمة: {mode}"
+    ready: "جاهز"
+    not_ready: "غير جاهز"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ وضع YOLO **مُعطّل** لهذه الجلسة — ستتطلّب الأوامر الخطيرة موافقة."
     enabled: "⚡ وضع YOLO **مُفعّل** لهذه الجلسة — كل الأوامر مُوافق عليها تلقائيًا. استخدمه بحذر."
@@ -1639,6 +1647,8 @@ slash:
     description: "عرض سمة العرض أو تغييرها"
   voice:
     description: "تبديل وضع الصوت"
+  talk:
+    description: "ابدأ محادثة صوتية مع محرك الصوت المباشر"
   wake:
     description: "تبديل مستمع كلمة التنبيه 'Hey Hermes'"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "أمر فرعي غير معروف لـ voice: {subcommand}"
       usage: "الاستخدام: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "أمر فرعي غير معروف لـ talk: {subcommand}"
+      usage: "الاستخدام: /talk [gemini|grok|gpt|status]"
+      unavailable: "محركات الصوت غير متاحة (لا يوجد إعداد صوتي قابل للقراءة)."
+      engine_unavailable: "محرك {engine} غير متاح."
+      starting: "جارٍ تشغيل {engine} ({model})..."
+      listening: "أستمع — تحدث فقط. /voice off للإيقاف."
+      connected: "متصل: {model} · صوت {voice}. تحدث — Hermes يستمع."
+      start_failed: "تعذر بدء talk: {error}"
+      status_title: "محركات المحادثة الصوتية"
+      label_selected: "محدد"
+      label_mode: "المحادثة القادمة"
     wake:
       unknown_subcommand: "أمر فرعي غير معروف لـ wake: {subcommand}"
       usage: "الاستخدام: /wake [on|off|status]"

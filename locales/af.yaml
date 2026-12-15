@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "Nie in 'n stemkanaal nie."
     channel_left: "Stemkanaal verlaat."
     transcript_echo: "**[Stem]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "Onbekende /talk-subopdrag: {subcommand}"
+    selected: "Stemgesprek-enjin gestel op {engine}. Begin dit van die CLI (/talk) of die stem-bestormer."
+    unavailable: "Stem-enjines nie beskikbaar op hierdie gasheer nie."
+    status_header: "Stemgesprek-enjines — kies: {selected}, volgende gesprek: {mode}"
+    ready: "gereed"
+    not_ready: "nie gereed nie"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ YOLO-modus **AF** vir hierdie sessie — gevaarlike opdragte sal goedkeuring vereis."
     enabled: "⚡ YOLO-modus **AAN** vir hierdie sessie — alle opdragte word outomaties goedgekeur. Gebruik versigtig."
@@ -1639,6 +1647,8 @@ slash:
     description: "Wys of verander die vertoon-skin/tema"
   voice:
     description: "Wissel stemmodus"
+  talk:
+    description: "Begin 'n stemgesprek met die lewe-stem-enjin"
   wake:
     description: "Wissel die 'Hey Hermes'-wekwoordluisteraar"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "Onbekende voice-subopdrag: {subcommand}"
       usage: "Gebruik: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "Onbekende talk-subopdrag: {subcommand}"
+      usage: "Gebruik: /talk [gemini|grok|gpt|status]"
+      unavailable: "Stem-enjines nie beskikbaar (geen leesbare stem-konfigurasie nie)."
+      engine_unavailable: "{engine}-enjin nie beskikbaar nie."
+      starting: "{engine} ({model}) begin..."
+      listening: "Luister — net praat. /voice off om te stop."
+      connected: "Geconnecteer: {model} · stem {voice}. Praat — Hermes luister."
+      start_failed: "Talk kon nie begin nie: {error}"
+      status_title: "Stemgesprek-enjines"
+      label_selected: "Kies"
+      label_mode: "Volgende gesprek"
     wake:
       unknown_subcommand: "Onbekende wake-subopdrag: {subcommand}"
       usage: "Gebruik: /wake [on|off|status]"

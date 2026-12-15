@@ -1901,6 +1901,100 @@ class CLICommandsMixin(CLICommandsSessionToolsMixin, CLIHandoffMixin):
         else:
             _cp(_t("wake.unknown_subcommand", subcommand=subcommand), _t("wake.usage"))
 
+    def _handle_talk_command(self, command: str):
+        """Handle /talk [gemini|grok|gpt|status] — the live voice conversation.
+
+        Unlike /voice (the chained mic-to-TTS loop), /talk mounts one of the live
+        speech-to-speech engines directly: Gemini Live by default, or the engine the
+        subcommand names. The engine speaks and listens; real work is handed back to
+        Hermes through the shared hand-off tools."""
+        from cli import _ACCENT, _BOLD, _DIM, _RST, _cprint
+        subcommand = _command_arg(command, lower=True)
+        if subcommand == "status":
+            self._show_talk_status()
+            return
+        engine = {"gemini": "gemini-live", "grok": "grok-live", "gpt": "gpt-live"}.get(
+            subcommand or "", "gemini-live")
+        if subcommand and subcommand not in ("gemini", "grok", "gpt"):
+            _cp(_t("talk.unknown_subcommand", subcommand=subcommand), _t("talk.usage"))
+            return
+        from hermes_cli.cli_voice_mixin import _config_section
+        voice_cfg = _config_section("voice")
+        status = _probe("speech.voice.live_engines", "resolve_voice_live_status", None, voice_cfg)
+        if status is None:
+            _cp(_t("talk.unavailable"))
+            return
+        engine_status = (status.get("engines") or {}).get(engine) or {}
+        if not engine_status.get("available"):
+            _cp(_t("talk.engine_unavailable", engine=engine),
+                _dim(str(engine_status.get("reason") or "")))
+            return
+        _say_block(_t("talk.starting", engine=engine, model=engine_status.get("model") or ""))
+        if engine == "grok-live":
+            self._talk_start_grok(voice_cfg)
+        else:
+            self._talk_start_gemini(voice_cfg, engine)
+
+    def _talk_start_grok(self, voice_cfg: dict) -> None:
+        """Mount the Grok Voice session (the same client /voice on uses for grok-live)."""
+        from speech.voice.grok_live_client import (
+            GrokVoiceError, GrokVoiceSession, check_requirements, load_surface_config)
+        from cli import _DIM, _RST, _cprint
+        ok, detail = check_requirements(voice_cfg)
+        if not ok:
+            _cprint(f"{_DIM}{detail}{_RST}")
+            return
+        rt_cfg = load_surface_config(voice_cfg)
+        sess = GrokVoiceSession(
+            rt_cfg,
+            on_transcript=lambda text, _uid: None,
+            on_reply_text=lambda text: None,
+            history=lambda: list(getattr(self, "conversation_history", None) or [])[-16:],
+        )
+        try:
+            sess.start()
+        except GrokVoiceError as e:
+            _cprint(f"{_DIM}{_t('talk.start_failed', error=e)}{_RST}")
+            return
+        self._voice_rt_session = sess
+        sess.set_armed(True)
+        _cprint(f"{_DIM}{_t('talk.listening')}{_RST}")
+
+    def _talk_start_gemini(self, voice_cfg: dict, engine: str) -> None:
+        """Mount a Gemini Live session (the CLI's voice conversation backend)."""
+        from speech.voice import gemini_live
+        from cli import _DIM, _RST, _cprint
+        try:
+            session = gemini_live.create_gemini_session(
+                list(getattr(self, "conversation_history", None) or [])[-16:])
+        except gemini_live.MissingGeminiApiKeyError as e:
+            _cprint(f"{_DIM}{e}{_RST}")
+            return
+        except (ValueError, RuntimeError) as e:
+            _cprint(f"{_DIM}{_t('talk.start_failed', error=e)}{_RST}")
+            return
+        self._voice_rt_session = session
+        _cprint(f"{_DIM}{_t('talk.connected', model=session.get('model') or '', voice=session.get('voice') or '')}{_RST}")
+
+    def _show_talk_status(self) -> None:
+        """Print the live voice engine readiness table (/talk status)."""
+        from cli import _ACCENT, _DIM, _RST, _cprint
+        from hermes_cli.cli_voice_mixin import _config_section
+        voice_cfg = _config_section("voice")
+        status = _probe("speech.voice.live_engines", "resolve_voice_live_status", None, voice_cfg)
+        if status is None:
+            _cp(_t("talk.unavailable"))
+            return
+        _say_block(_t("talk.status_title"))
+        selected = status.get("selected") or "auto"
+        mode = status.get("mode") or "chained"
+        _cp(f"  {_t('talk.label_selected')}: {selected}")
+        _cp(f"  {_t('talk.label_mode')}: {mode}")
+        for engine_name, engine_status in (status.get("engines") or {}).items():
+            ready = "yes" if engine_status.get("available") else "no"
+            model = engine_status.get("model") or ""
+            _cp(f"  {engine_name}: {ready} {model}".rstrip())
+
     def _persist_wake_word_enabled(self, enabled: bool):
         """Save ``wake_word.enabled`` so the /wake toggle sticks for future sessions."""
         persisted = _probe("speech.wake_word.listener", "load_wake_word_config", None)

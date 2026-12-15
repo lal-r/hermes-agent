@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "Не в голосовом канале."
     channel_left: "Покинул голосовой канал."
     transcript_echo: "**[Голос]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "Неизвестная подкоманда /talk: {subcommand}"
+    selected: "Движок голосового разговора установлен на {engine}. Запустите его из CLI (/talk) или голосового композера."
+    unavailable: "Голосовые движки недоступны на этом хосте."
+    status_header: "Движки голосового разговора — выбрано: {selected}, следующий разговор: {mode}"
+    ready: "готов"
+    not_ready: "не готов"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ Режим YOLO для этого сеанса **ОТКЛЮЧЁН** — опасные команды потребуют одобрения."
     enabled: "⚡ Режим YOLO для этого сеанса **ВКЛЮЧЁН** — все команды одобряются автоматически. Используйте с осторожностью."
@@ -1639,6 +1647,8 @@ slash:
     description: "Показать или сменить скин/тему оформления"
   voice:
     description: "Переключить голосовой режим"
+  talk:
+    description: "Начать голосовой разговор с живым голосовым движком"
   wake:
     description: "Переключить прослушивание пробуждающей фразы 'Hey Hermes'"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "Неизвестная подкоманда voice: {subcommand}"
       usage: "Использование: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "Неизвестная подкоманда talk: {subcommand}"
+      usage: "Использование: /talk [gemini|grok|gpt|status]"
+      unavailable: "Голосовые движки недоступны (нет читаемой голосовой конфигурации)."
+      engine_unavailable: "Движок {engine} недоступен."
+      starting: "Запуск {engine} ({model})..."
+      listening: "Слушаю — просто говори. /voice off для остановки."
+      connected: "Подключено: {model} · голос {voice}. Говори — Hermes слушает."
+      start_failed: "Не удалось запустить talk: {error}"
+      status_title: "Движки голосового разговора"
+      label_selected: "Выбрано"
+      label_mode: "Следующий разговор"
     wake:
       unknown_subcommand: "Неизвестная подкоманда wake: {subcommand}"
       usage: "Использование: /wake [on|off|status]"

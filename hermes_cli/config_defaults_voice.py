@@ -69,6 +69,9 @@ VOICE_DEFAULTS = {
     "gemini_live": {
         "model": "gemini-3.8-live",
         "voice": "Kore",  # Kore | Laomedeia | Puck | Charon | Fenrir | Aoede | Zephyr | ...
+        # /talk picks this engine explicitly (``/talk`` with no argument); "" falls back to the
+        # auto resolution (the first engine with a resolvable credential).
+        "preferred": "gemini-live",
         # Extra sentences appended to the Gemini Live voice persona (tone, pacing, language).
         "instructions": "",
         # Let Gemini ground answers with its own Google Search instead of asking Hermes.

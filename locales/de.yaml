@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "Nicht in einem Sprachkanal."
     channel_left: "Sprachkanal verlassen."
     transcript_echo: "**[Sprache]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "Unbekannter /talk-Unterbefehl: {subcommand}"
+    selected: "Voice-Gesprächs-Engine auf {engine} gesetzt. Starte sie in der CLI (/talk) oder im Voice-Composer."
+    unavailable: "Voice-Engines auf diesem Host nicht verfügbar."
+    status_header: "Voice-Gesprächs-Engines — ausgewählt: {selected}, nächstes Gespräch: {mode}"
+    ready: "bereit"
+    not_ready: "nicht bereit"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ YOLO-Modus für diese Sitzung **AUS** — gefährliche Befehle benötigen eine Genehmigung."
     enabled: "⚡ YOLO-Modus für diese Sitzung **AN** — alle Befehle werden automatisch genehmigt. Mit Vorsicht verwenden."
@@ -1639,6 +1647,8 @@ slash:
     description: "Anzeige-Skin/Theme anzeigen oder ändern"
   voice:
     description: "Sprachmodus umschalten"
+  talk:
+    description: "Ein Sprachgespräch mit der Live-Voice-Engine starten"
   wake:
     description: "Aktivierungswort-Erkennung für 'Hey Hermes' umschalten"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "Unbekannter voice-Unterbefehl: {subcommand}"
       usage: "Verwendung: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "Unbekannter talk-Unterbefehl: {subcommand}"
+      usage: "Verwendung: /talk [gemini|grok|gpt|status]"
+      unavailable: "Voice-Engines nicht verfügbar (keine lesbare Live-Voice-Konfiguration)."
+      engine_unavailable: "{engine}-Engine nicht verfügbar."
+      starting: "Starte {engine} ({model})..."
+      listening: "Zuhören — sprich einfach. /voice off zum Stoppen."
+      connected: "Verbunden: {model} · Stimme {voice}. Sprich — Hermes lauscht."
+      start_failed: "Talk konnte nicht gestartet werden: {error}"
+      status_title: "Voice-Gesprächs-Engines"
+      label_selected: "Ausgewählt"
+      label_mode: "Nächstes Gespräch"
     wake:
       unknown_subcommand: "Unbekannter wake-Unterbefehl: {subcommand}"
       usage: "Verwendung: /wake [on|off|status]"

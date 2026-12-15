@@ -193,6 +193,23 @@ def _local_audio_status_lines(source) -> list[str]:
     devices = _describe_audio_devices()
     return ["", *devices] if devices else []
 
+
+def _talk_status_text() -> str:
+    """``/talk status``: the live voice engines' readiness (blocking; run off the event loop)."""
+    from speech.voice.live_engines import resolve_voice_live_status
+    try:
+        status = resolve_voice_live_status()
+    except Exception:
+        return t("gateway.talk.unavailable")
+    selected = status.get("selected") or "auto"
+    mode = status.get("mode") or "chained"
+    lines = [t("gateway.talk.status_header", selected=selected, mode=mode)]
+    for engine_name, engine_status in (status.get("engines") or {}).items():
+        ready = t("gateway.talk.ready" if engine_status.get("available") else "gateway.talk.not_ready")
+        model = engine_status.get("model") or ""
+        lines.append(t("gateway.talk.engine_line", engine=engine_name, ready=ready, model=model))
+    return "\n".join(lines)
+
 class GatewaySlashCommandsMixin(
     GatewayLoginCommandsMixin,
     GatewayModelCommandsMixin,
@@ -903,6 +920,33 @@ class GatewaySlashCommandsMixin(
         supports_voice_channels = adapter is not None and hasattr(adapter, "join_voice_channel")
         channels = t("gateway.voice.help_channels") if supports_voice_channels else ""
         return t("gateway.voice.help", toggle=toggle_line, channels=channels)
+
+    async def _handle_talk_command(self, event: MessageEvent) -> str:
+        """Handle /talk [gemini|grok|gpt|status] — the live voice conversation.
+
+        A messaging chat has no microphone, so /talk reports the engine readiness and, for the
+        named engine, persists ``voice.voice_chat_mode`` so the client that owns the audio (the
+        Desktop voice composer, the CLI) mounts that engine next time. ``status`` reads the same
+        readiness the CLI's /talk status prints."""
+        args = event.get_command_args().strip().lower()
+        engines = {"gemini": "gemini-live", "grok": "grok-live", "gpt": "gpt-live"}
+        if args == "status":
+            return await asyncio.to_thread(_talk_status_text)
+        engine = engines.get(args)
+        if engine is None:
+            if args:
+                return t("gateway.talk.unknown_subcommand", subcommand=args)
+            return await asyncio.to_thread(_talk_status_text)
+        from hermes_cli.config import read_user_config_raw
+        from gateway.run import _gateway_config_home
+        config_path = _gateway_config_home() / "config.yaml"
+        raw = read_user_config_raw(config_path)
+        voice = raw.get("voice")
+        voice = voice if isinstance(voice, dict) else {}
+        voice["voice_chat_mode"] = engine
+        raw["voice"] = voice
+        atomic_config_write(config_path, raw)
+        return t("gateway.talk.selected", engine=engine)
 
     async def _handle_rollback_command(self, event: MessageEvent) -> str:
         """Handle /rollback command — list or restore filesystem checkpoints."""

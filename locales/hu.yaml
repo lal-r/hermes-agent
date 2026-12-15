@@ -634,6 +634,14 @@ gateway:
     channel_not_joined: "Nem vagyok hangcsatornában."
     channel_left: "Kiléptem a hangcsatornából."
     transcript_echo: "**[Hang]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "Ismeretlen /talk alparancs: {subcommand}"
+    selected: "Beszédbeszélgető motor beállítva: {engine}. Indítsd el a CLI-ból (/talk) vagy a beszédbeszélgetőből."
+    unavailable: "Beszédmotorok nem érhetők el ezen a gépen."
+    status_header: "Beszédbeszélgető motorok — kiválasztva: {selected}, következő beszélgetés: {mode}"
+    ready: "kész"
+    not_ready: "nem kész"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ YOLO mód **KI** ebben a munkamenetben — a veszélyes parancsok jóváhagyást igényelnek."
     enabled: "⚡ YOLO mód **BE** ebben a munkamenetben — minden parancs automatikusan jóváhagyva. Óvatosan használd."
@@ -1656,6 +1664,8 @@ slash:
     description: "A megjelenítési skin/téma megjelenítése vagy módosítása"
   voice:
     description: "Hangmód be-/kikapcsolása"
+  talk:
+    description: "Indíts el egy beszédbeszélgetést az élő beszédmotorral"
   wake:
     description: "A 'Hey Hermes' ébresztőszó-figyelő be-/kikapcsolása"
   busy:
@@ -3200,6 +3210,18 @@ cli:
     voice:
       unknown_subcommand: "Ismeretlen voice alparancs: {subcommand}"
       usage: "Használat: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "Ismeretlen talk alparancs: {subcommand}"
+      usage: "Használat: /talk [gemini|grok|gpt|status]"
+      unavailable: "Beszédmotorok nem érhetők el (olvasható beszédkonfiguráció nincs)."
+      engine_unavailable: "{engine} motor nem érhető el."
+      starting: "{engine} ({model}) indítása..."
+      listening: "Hallgatok — csak beszélj. /voice off a leállításhoz."
+      connected: "Csatlakozva: {model} · hang {voice}. Beszélj — Hermes hallgat."
+      start_failed: "A talk indítása nem sikerült: {error}"
+      status_title: "Beszédbeszélgető motorok"
+      label_selected: "Kiválasztva"
+      label_mode: "Következő beszélgetés"
     wake:
       unknown_subcommand: "Ismeretlen wake alparancs: {subcommand}"
       usage: "Használat: /wake [on|off|status]"

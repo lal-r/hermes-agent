@@ -110,6 +110,7 @@ def test_local_session_settings_run_the_messaging_handlers_and_read_back_through
         _exec('yolo', 'yolo'), _get('get yolo', 'yolo'), _exec('yolo off', 'yolo'), _get('get yolo off', 'yolo'),
         _exec('footer status', 'footer status'), _exec('footer on', 'footer on'), _exec('footer status 2', 'footer status'),
         _exec('voice on', 'voice on'), _exec('voice status', 'voice status'), _exec('voice off', 'voice off'),
+        _exec('talk gemini', 'talk gemini'), _exec('talk status', 'talk status'),
         _exec('approvals smart', 'approvals smart'), _get('get approvals', 'approvals.mode'),
         _exec('personality', 'personality'), _exec('personality concise', 'personality concise'),
         _exec('codex-runtime', 'model --runtime'), _exec('fast', 'fast'),
@@ -145,6 +146,9 @@ def test_local_session_settings_run_the_messaging_handlers_and_read_back_through
     assert saved['display']['platforms']['cli']['runtime_footer']['enabled'] is True
     # /voice: the LOCAL chat's voice state (playback stays in the client).
     assert 'On' in out['voice status'] and out['voice off'], out
+    # /talk: the engine pick persists and reads back; bare/status report readiness.
+    assert saved['voice']['voice_chat_mode'] == 'gemini-live', out
+    assert 'gemini-live' in out['talk status'], out['talk status']
     # /approvals and /personality: profile settings, saved to config.yaml as on every surface.
     assert 'smart' in out['approvals smart'] and out['get approvals']['value'] == 'smart', out
     assert saved['approvals']['mode'] == 'smart' and saved['display']['personality'] == 'concise'

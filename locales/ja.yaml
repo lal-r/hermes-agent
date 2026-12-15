@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "音声チャンネルに参加していません。"
     channel_left: "音声チャンネルから退出しました。"
     transcript_echo: "**[音声]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "不明な /talk サブコマンド: {subcommand}"
+    selected: "音声会話エンジンを {engine} に設定しました。CLI (/talk) または音声コンポーザーから起動してください。"
+    unavailable: "このホストで音声エンジンが利用不可。"
+    status_header: "音声会話エンジン — 選択中: {selected}、次の会話: {mode}"
+    ready: "準備完了"
+    not_ready: "未準備"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ このセッションの YOLO モードは **OFF** — 危険なコマンドには承認が必要です。"
     enabled: "⚡ このセッションの YOLO モードは **ON** — すべてのコマンドが自動承認されます。注意して使用してください。"
@@ -1639,6 +1647,8 @@ slash:
     description: "表示スキン/テーマを表示または変更"
   voice:
     description: "音声モードを切り替え"
+  talk:
+    description: "ライブ音声エンジンで音声会話を開始"
   wake:
     description: "'Hey Hermes' ウェイクワードのリスナーを切り替え"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "不明な voice サブコマンド: {subcommand}"
       usage: "使い方: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "不明な talk サブコマンド: {subcommand}"
+      usage: "使い方: /talk [gemini|grok|gpt|status]"
+      unavailable: "音声エンジンが利用不可（読み取り可能な音声設定なし）。"
+      engine_unavailable: "{engine} エンジンが利用不可。"
+      starting: "{engine} ({model}) を起動中..."
+      listening: "聞き取り中 —只需话就好。/voice off で停止。"
+      connected: "接続済み: {model} · ボイス {voice}。話してね — Hermes が聞く。"
+      start_failed: "talk の起動に失敗: {error}"
+      status_title: "音声会話エンジン"
+      label_selected: "選択中"
+      label_mode: "次の会話"
     wake:
       unknown_subcommand: "不明な wake サブコマンド: {subcommand}"
       usage: "使い方: /wake [on|off|status]"

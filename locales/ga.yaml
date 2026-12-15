@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "Níl mé i gcainéal gutha."
     channel_left: "D'fhág mé an cainéal gutha."
     transcript_echo: "**[Guth]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "Fo-ordú /talk anaithnid: {subcommand}"
+    selected: "Innill comhrá gutha socraithe ag {engine}. Tosaigh í ón CLI (/talk) nó ó chomhcheileoir gutha."
+    unavailable: "Innillí gutha ar fáil ar an óstán seo."
+    status_header: "Innillí comhrá gutha — roghnaithe: {selected}, an chomhrá seo chugainn: {mode}"
+    ready: "réidh"
+    not_ready: "neamh-réidh"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ Mód YOLO **AS** don seisiún seo — beidh cead de dhíth d'orduithe contúirteacha."
     enabled: "⚡ Mód YOLO **AR** don seisiún seo — gach ordú ceadaithe go huathoibríoch. Úsáid go cúramach."
@@ -1639,6 +1647,8 @@ slash:
     description: "Taispeáin nó athraigh craiceann/téama na taispeána"
   voice:
     description: "Scoránaigh mód gutha"
+  talk:
+    description: "Tosaigh comhrá gutha leis an innill gutha bheo"
   wake:
     description: "Scoránaigh éisteoir an fhocail dúisithe 'Hey Hermes'"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "Fo-ordú gutha anaithnid: {subcommand}"
       usage: "Úsáid: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "Fo-ordú talk anaithnid: {subcommand}"
+      usage: "Úsáid: /talk [gemini|grok|gpt|status]"
+      unavailable: "Innillí gutha ar fáil (gan chumraíocht gutha inchomhrialta)."
+      engine_unavailable: "Innill {engine} ar fáil."
+      starting: "Ag toscú {engine} ({model})..."
+      listening: "Ag éisteacht — caint amháin. /voice off le stopáil."
+      connected: "Nasctha: {model} · guth {voice}. Caint — tá Hermes ag éisteacht."
+      start_failed: "Theip ar thoscú talk: {error}"
+      status_title: "Innillí comhrá gutha"
+      label_selected: "Roghnaithe"
+      label_mode: "An chomhrá seo chugainn"
     wake:
       unknown_subcommand: "Fo-ordú múscailte anaithnid: {subcommand}"
       usage: "Úsáid: /wake [on|off|status]"

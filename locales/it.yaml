@@ -631,6 +631,14 @@ gateway:
     channel_not_joined: "Non sono in un canale vocale."
     channel_left: "Ho lasciato il canale vocale."
     transcript_echo: "**[Voce]** <@{user}>: {text}"
+  talk:
+    unknown_subcommand: "Sottocomando /talk sconosciuto: {subcommand}"
+    selected: "Motore di conversazione vocale impostato su {engine}. Avvialo dalla CLI (/talk) o dal compositor vocale."
+    unavailable: "Motori vocali non disponibili su questo host."
+    status_header: "Motori di conversazione vocale — selezionato: {selected}, prossima conversazione: {mode}"
+    ready: "pronto"
+    not_ready: "non pronto"
+    engine_line: "• {engine}: {ready} {model}"
   yolo:
     disabled: "⚠️ Modalità YOLO **OFF** per questa sessione — i comandi pericolosi richiederanno approvazione."
     enabled: "⚡ Modalità YOLO **ON** per questa sessione — tutti i comandi auto-approvati. Usa con cautela."
@@ -1639,6 +1647,8 @@ slash:
     description: "Mostra o cambia la skin/tema di visualizzazione"
   voice:
     description: "Attiva/disattiva la modalità voce"
+  talk:
+    description: "Avviare una conversazione vocale con il motore vocale live"
   wake:
     description: "Attiva/disattiva l'ascolto della parola di attivazione 'Hey Hermes'"
   busy:
@@ -3183,6 +3193,18 @@ cli:
     voice:
       unknown_subcommand: "Sottocomando voice sconosciuto: {subcommand}"
       usage: "Uso: /voice [on|off|tts|status]"
+    talk:
+      unknown_subcommand: "Sottocomando talk sconosciuto: {subcommand}"
+      usage: "Uso: /talk [gemini|grok|gpt|status]"
+      unavailable: "Motori vocali non disponibili (configurazione vocale leggibile assente)."
+      engine_unavailable: "Motore {engine} non disponibile."
+      starting: "Avvio di {engine} ({model})..."
+      listening: "In ascolto — parla pure. /voice off per fermare."
+      connected: "Connesso: {model} · voce {voice}. Parla — Hermes ascolta."
+      start_failed: "Avvio di talk non riuscito: {error}"
+      status_title: "Motori di conversazione vocale"
+      label_selected: "Selezionato"
+      label_mode: "Prossima conversazione"
     wake:
       unknown_subcommand: "Sottocomando wake sconosciuto: {subcommand}"
       usage: "Uso: /wake [on|off|status]"
